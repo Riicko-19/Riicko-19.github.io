@@ -13,7 +13,7 @@ ROOT = pathlib.Path(__file__).parent
 LINKS = [
     ("crowd.js", ["crowd-art.js"]),
     ("style.css", ["cards/ace.svg", "cards/back.svg"]),
-    ("index.html", ["style.css", "crowd.js", "portrait.js", "script.js", "photo.jpg", "cards/jack.svg", "cards/queen.svg", "cards/king.svg"]),
+    ("index.html", ["favicon.ico", "favicon.svg", "apple-touch-icon.png", "style.css", "crowd.js", "portrait.js", "script.js", "photo.jpg", "cards/jack.svg", "cards/queen.svg", "cards/king.svg"]),
 ]
 
 
