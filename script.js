@@ -160,9 +160,22 @@
 
   /* Contact */
   var address = 'abijithgopinath53@gmail.com';
+  function copyText(text) {
+    if (navigator.clipboard) return navigator.clipboard.writeText(text);
+    /* Plain http pages have no clipboard API */
+    var box = document.createElement('textarea');
+    box.value = text;
+    box.style.cssText = 'position:fixed;opacity:0';
+    document.body.appendChild(box);
+    box.select();
+    var done = document.execCommand('copy');
+    box.remove();
+    $('#copy').focus();
+    return done ? Promise.resolve() : Promise.reject();
+  }
   $('#copy').addEventListener('click', function () {
     var use = $('use', this), said = $('#copied');
-    navigator.clipboard.writeText(address).then(function () {
+    copyText(address).then(function () {
       use.setAttribute('href', '#i-check');
       said.textContent = 'Email address copied';
       setTimeout(function () { use.setAttribute('href', '#i-copy'); said.textContent = ''; }, 2000);
