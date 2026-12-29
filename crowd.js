@@ -319,11 +319,6 @@
     c.restore();
 
     if (top === 'shirt') {
-      /* Collar, then the lanyard from the photo at the top of the page. */
-      stroke(c, p, 'M330 604C370 780 420 900 452 1010L498 1010C530 900 580 780 606 606', 34);
-      stroke(c, p, 'M340 640C374 790 424 910 462 1000M594 640C570 790 526 910 490 1000', 6, 'rgba(255,255,255,.55)');
-      shape(c, p, 'M402 1016L552 1012L556 1206L406 1210Z', PAPER);
-      c.fillStyle = p.ink; c.fillRect(426, 1044, 44, 56); c.fillRect(486, 1050, 46, 10); c.fillRect(486, 1078, 34, 10); c.fillRect(428, 1132, 102, 10); c.fillRect(428, 1160, 78, 10);
       shape(c, p, 'M334 566L292 622L396 742L472 676Z', look.fill);
       shape(c, p, 'M606 568L640 626L560 742L472 676Z', look.fill);
     } else if (top === 'kurta') {

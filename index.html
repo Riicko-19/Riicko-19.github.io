@@ -10,7 +10,9 @@
 <meta property="og:description" content="Computer vision models, AI agents and the systems that run them.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23141414'/%3E%3Cpath d='M12 9l-6 7 6 7M20 9l6 7-6 7' fill='none' stroke='%23f7f4f0' stroke-width='3'/%3E%3C/svg%3E">
-<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}
+/* The cards are dealt once per visit, and never for people who turn animations off. */
+try{if(!sessionStorage.getItem('dealt')&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!location.hash)document.documentElement.classList.add('dealing')}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet">
@@ -72,7 +74,7 @@
 <main id="main">
 
 <section id="about">
-  <div class="portrait-card" id="card" aria-hidden="true"><img src="photo.jpg" alt=""><img class="back" src="photo.jpg" alt=""></div>
+  <div class="portrait-card" id="card"><div class="ace"><img src="photo.jpg" alt="Abijith G in black and white"></div><div class="back" id="card-back"></div></div>
 
   <div class="hero">
     <div class="code-bg" aria-hidden="true"><pre></pre><pre></pre><pre></pre></div>
@@ -80,7 +82,14 @@
       <span class="line one" aria-hidden="true"><svg class="tag lt" viewBox="0 0 48 76"><path d="M42 6 8 38l34 32"/></svg><span data-letters>AI SYSTEMS</span></span>
       <span class="line two" aria-hidden="true"><span data-letters>ENGINEER</span><svg class="tag gt" viewBox="0 0 96 76"><path d="M30 4 6 70M52 6l34 32-34 32"/></svg></span>
     </h1>
-    <div class="hero-slot" id="hero-slot"><img src="photo.jpg" alt="Abijith G in black and white" width="306" height="352"></div>
+    <div class="deal" id="deal" aria-hidden="true">
+      <div class="deck"><i></i><i></i><i></i><i></i></div>
+      <div class="play jack"><i></i><img src="cards/jack.svg" alt=""></div>
+      <div class="play queen"><i></i><img src="cards/queen.svg" alt=""></div>
+      <div class="play king"><i></i><div class="front"><img src="cards/king.svg" alt=""><div class="ace"><img src="photo.jpg" alt=""></div></div></div>
+    </div>
+    <div class="hero-slot ace" id="hero-slot"><img src="photo.jpg" alt="Abijith G in black and white" width="250" height="350"></div>
+    <button class="redeal" id="redeal" type="button" aria-label="Deal the cards again"></button>
     <div class="hero-foot wrap">
       <span class="year">©2026</span>
       <span class="focus" aria-label="AI, vision and systems">{{ <span id="typed">/AI, VISION &amp; SYSTEMS</span><i></i> }}</span>
@@ -96,7 +105,92 @@
         <p><strong>Presidency University</strong><br>Final-year B.Tech, CSE (AI &amp; ML)<br><em>Bengaluru, India</em></p>
       </div>
     </div>
-    <div class="bio-slot" id="bio-slot"><img src="photo.jpg" alt="Portrait of Abijith G" width="370" height="425"></div>
+    <div class="bio-slot" id="bio-slot">
+      <svg class="me" id="me" viewBox="90 0 820 1148" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Drawing of Abijith G, who looks towards your cursor" stroke-linecap="round" stroke-linejoin="round">
+      <defs>
+      <path id="me-shape" d="M316 300C316 250 350 205 420 196H590C650 205 684 250 684 310C690 420 688 500 678 556C666 612 640 656 600 686C564 710 532 718 500 718C468 718 436 710 400 686C360 656 334 612 322 556C312 500 312 420 316 300Z"/>
+      <path id="me-eye-l" d="M374 419Q408 374 456 420Q414 450 374 419Z"/><path id="me-eye-r" d="M626 417Q592 374 544 420Q586 450 626 417Z"/>
+      <clipPath id="me-face"><use href="#me-shape"/></clipPath><clipPath id="me-l"><use href="#me-eye-l"/></clipPath><clipPath id="me-r"><use href="#me-eye-r"/></clipPath>
+      <pattern id="me-dots" width="17" height="15" patternUnits="userSpaceOnUse" patternTransform="rotate(12)"><path d="M3 2v6M11.5 9v5" stroke="#2b1a10" stroke-width="3.2" fill="none"/></pattern>
+      </defs>
+      <rect x="-100" y="-50" width="1200" height="1300" fill="#e9e5db"/>
+      <g data-move="-14"><circle cx="500" cy="440" r="360" fill="#f8f5ee"/></g>
+      <g data-move="-9">
+      <path d="M-60 1200C-50 1010 -20 920 60 876C150 832 260 790 330 745H670C740 790 850 832 940 876C1020 920 1050 1010 1060 1200Z" fill="#a9c4f8" stroke="#141414" stroke-width="10"/>
+      <path d="M94 1200C88 1100 76 1020 44 950L98 866C190 826 268 800 318 770L352 860C260 880 170 960 150 1200ZM906 1200C912 1100 924 1020 956 950L902 866C810 826 732 800 682 770L668 850C770 900 840 1010 846 1200Z" fill="#8fb0f0"/>
+      <path d="M94 1200C88 1100 76 1020 44 950M906 1200C912 1100 924 1020 956 950" fill="none" stroke="#141414" stroke-width="8"/>
+      <path d="M196 1000C236 1040 254 1080 258 1130M330 960C344 990 348 1020 346 1050" fill="none" stroke="#6f94dd" stroke-width="8"/>
+      </g>
+      <g data-move="-3">
+      <path d="M354 600V740C370 800 430 850 486 872C560 850 620 800 648 740V600Z" fill="#ab6c3f" stroke="#141414" stroke-width="9"/>
+      <path d="M354 640V716C390 776 450 800 504 800C560 800 612 768 648 700V620Z" fill="#7f4a2b"/>
+      </g>
+      <g data-move="-8">
+      <path d="M440 836L486 874L474 976L456 890Z" fill="#59627a" stroke="#141414" stroke-width="7"/>
+      <path d="M474 976L496 1200M488 874C500 980 512 1090 516 1200" fill="none" stroke="#141414" stroke-width="8"/>
+      <path d="M352 664C330 696 320 728 314 756L360 880C390 858 420 842 442 830L484 872C430 820 380 754 352 664Z" fill="#c3d6fb" stroke="#141414" stroke-width="10"/>
+      <path d="M650 660C674 696 684 730 688 756L642 868C612 842 588 822 568 810L486 872C566 822 622 760 650 660Z" fill="#c3d6fb" stroke="#141414" stroke-width="10"/>
+      <circle cx="438" cy="850" r="13" fill="#141414"/><circle cx="534" cy="1040" r="14" fill="#141414"/>
+      <path d="M676 1000L826 992L830 1100Q762 1146 684 1112Z" fill="#a9c4f8" stroke="#141414" stroke-width="8"/>
+      <path d="M680 1032L827 1024" fill="none" stroke="#141414" stroke-width="6"/>
+      </g>
+      <g class="me-head">
+      <g data-move="-6">
+      <path d="M322 416C284 396 260 424 270 462C277 496 283 520 290 536C298 558 318 556 330 546ZM678 416C716 396 740 424 730 462C723 496 717 520 710 536C702 558 682 556 670 546Z" fill="#b57446" stroke="#141414" stroke-width="9"/>
+      <path d="M284 446C290 428 306 434 310 452M290 472C304 474 308 496 300 514M716 446C710 428 694 434 690 452M710 472C696 474 692 496 700 514" fill="none" stroke="#7f4a2b" stroke-width="8"/>
+      <path d="M298 424C282 370 274 320 284 262C292 200 340 160 400 130H620C680 160 708 220 714 290C718 340 710 380 702 424L672 410V260H326V410Z" fill="#141414"/>
+      </g>
+      <use href="#me-shape" fill="#c78a56" stroke="#141414" stroke-width="9"/>
+      <g clip-path="url(#me-face)">
+      <path d="M640 190C652 330 668 470 640 560C616 640 560 690 470 740H720V190Z" fill="#ab6c3f"/>
+      <g data-move="4">
+      <path d="M280 480C322 560 340 612 392 634C424 646 440 616 462 612C484 620 516 620 538 612C560 616 576 646 608 634C660 612 678 560 720 480V800H280Z" fill="url(#me-dots)" opacity=".5"/>
+      <path d="M300 600C360 664 420 676 452 664C476 648 524 648 548 664C580 676 640 664 700 600V800H300Z" fill="#3a2418" opacity=".62"/>
+      <path d="M418 566C426 540 462 526 500 538C538 526 574 540 582 566C556 548 530 546 500 552C470 546 444 548 418 566Z" fill="#3a2418" opacity=".62"/>
+      </g>
+      <path d="M326 250C360 214 400 206 500 206C600 206 640 214 676 250L690 180H310Z" fill="#94592f"/>
+      </g>
+      <g data-move="7">
+      <path d="M400 282Q438 260 480 266M506 266L520 267" fill="none" stroke="#efbf92" stroke-width="13"/>
+      <ellipse cx="372" cy="528" rx="28" ry="15" fill="#d9775e" opacity=".32"/><ellipse cx="626" cy="528" rx="28" ry="15" fill="#d9775e" opacity=".32"/>
+      <g class="me-mouth">
+      <path class="me-lips" fill="#cf8078"/><path class="me-gap" fill="#5e2b2a"/><path class="me-teeth" fill="#fff"/><path class="me-line" fill="none" stroke="#141414" stroke-width="8"/>
+      <path d="M474 622Q500 632 526 622" fill="none" stroke="#241610" stroke-width="7" opacity=".7"/>
+      </g>
+      </g>
+      <g data-move="8">
+      <path d="M346 392C400 366 446 372 472 392L462 470C420 484 380 480 350 462ZM654 392C600 366 554 372 528 392L538 470C580 484 620 480 650 462Z" fill="#94592f" opacity=".42"/>
+      <g class="me-eye">
+      <use href="#me-eye-l" fill="#fff"/><g clip-path="url(#me-l)"><g class="me-pupil"><circle cx="414" cy="414" r="21" fill="#4a2a18"/><circle cx="414" cy="414" r="12" fill="#141414"/><circle cx="421" cy="406" r="5.5" fill="#fff"/></g></g>
+      <path d="M368 422Q408 370 460 422" fill="none" stroke="#141414" stroke-width="10"/><path d="M392 440Q416 448 440 436" fill="none" stroke="#7f4a2b" stroke-width="5"/>
+      </g>
+      <g class="me-eye">
+      <use href="#me-eye-r" fill="#fff"/><g clip-path="url(#me-r)"><g class="me-pupil"><circle cx="586" cy="414" r="21" fill="#4a2a18"/><circle cx="586" cy="414" r="12" fill="#141414"/><circle cx="593" cy="406" r="5.5" fill="#fff"/></g></g>
+      <path d="M632 420Q592 370 540 422" fill="none" stroke="#141414" stroke-width="10"/><path d="M608 438Q584 448 560 436" fill="none" stroke="#7f4a2b" stroke-width="5"/>
+      </g>
+      <path class="me-brow" d="M346 366C366 334 412 324 464 350L460 368C420 352 382 352 346 366Z" fill="#141414"/><path class="me-brow" d="M654 366C634 334 588 324 536 350L540 368C580 352 618 352 654 366Z" fill="#141414"/>
+      </g>
+      <g data-move="12">
+      <path d="M482 430C476 462 456 482 448 498C444 516 460 522 472 516C486 528 514 528 528 516C540 522 556 516 552 498C544 482 524 462 518 430Z" fill="#d39a68"/>
+      <path d="M518 440C526 464 544 482 552 498C556 516 540 522 528 516C520 522 512 525 502 525C520 500 516 470 510 440Z" fill="#ab6c3f"/>
+      <path d="M458 482C446 496 444 518 464 518C470 518 474 514 480 518C492 526 508 526 520 518C526 514 530 518 536 518C556 518 554 496 542 482" fill="none" stroke="#141414" stroke-width="8"/>
+      <path d="M497 452V478" fill="none" stroke="#f3caa1" stroke-width="11"/>
+      </g>
+      <path class="me-arm" fill="none" stroke="#141414" stroke-width="13"/><path class="me-arm" fill="none" stroke="#141414" stroke-width="13"/>
+      <g data-move="13">
+      <path d="M338 386C324 424 334 464 356 482C380 500 420 502 446 494C468 482 476 452 478 422C480 398 474 386 462 382C420 376 370 376 338 386ZM662 386C676 424 666 464 644 482C620 500 580 502 554 494C532 482 524 452 522 422C520 398 526 386 538 382C580 376 630 376 662 386Z" fill="#fff" fill-opacity=".13" stroke="#6d4560" stroke-width="10"/>
+      <path d="M478 416Q500 404 522 416" fill="none" stroke="#6d4560" stroke-width="10"/>
+      <path d="M322 402C336 380 352 374 380 374C450 379 550 379 620 374C648 374 664 380 678 402" fill="none" stroke="#141414" stroke-width="16"/>
+      </g>
+      <g data-move="-4"><path d="M364 402L346 446M388 398L360 466M632 402L622 428" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="8"/></g>
+      <g data-move="4">
+      <path d="M322 372C298 330 276 292 282 244C286 206 306 186 318 172C336 140 380 122 412 110C452 86 500 82 540 92C584 76 630 92 658 120C690 134 706 170 692 206C714 236 720 290 712 330C708 352 700 366 690 376C688 330 676 262 642 236C604 216 556 214 500 212C440 210 392 220 358 248C334 272 326 310 322 372Z" fill="#141414"/>
+      <path d="M660 120C692 118 716 150 706 196C702 178 694 160 676 146" fill="#141414"/>
+      <path d="M326 226C360 180 420 158 486 166M352 178C396 142 446 130 498 140C540 150 566 176 580 200M480 108C530 116 576 146 598 204M556 106C604 118 640 154 650 214M300 290C302 270 306 256 314 244M700 300C698 280 694 266 686 254" fill="none" stroke="#565660" stroke-width="7"/>
+      </g>
+      </g>
+      </svg>
+    </div>
     <div class="bio-text">
       <p>I build <strong>computer vision models</strong>, <strong>AI agents</strong> and the systems that run them.</p>
       <a class="btn roll" href="#projects"><span data-t="Explore projects">Explore projects</span><svg class="ic"><use href="#i-arrow"/></svg></a>
@@ -157,6 +251,7 @@
       </figure>
       <div class="study">
         <h3 tabindex="-1">SHAR</h3><p class="cat">Final-year capstone, team of four</p>
+        <p class="plain">Security cameras record far more video than anyone can watch. You give SHAR a clip and it tells you what is going on: a robbery, a fight, a road accident, or just a normal day.</p>
         <details open><summary>Inside SHAR<svg class="ic"><use href="#i-chev"/></svg></summary>
           <p class="desc">Most surveillance research asks whether something unusual is happening. SHAR names it, choosing between 13 types of crime and accident, or normal footage.</p>
           <ul class="stack"><li>Python</li><li>PyTorch</li><li>DINOv2</li><li>SigLIP</li><li>V-JEPA 2</li></ul>
@@ -180,6 +275,7 @@
       </figure>
       <div class="study">
         <h3 tabindex="-1">Seraph</h3><p class="cat">4th place, Cardano IBW Hackathon 2025, team of four</p>
+        <p class="plain">Companies have to follow rules that keep changing, and it’s easy to miss an update. Seraph keeps an eye on the official sources, spots when a rule changes and lists what the company now has to do.</p>
         <details open><summary>Inside Seraph<svg class="ic"><use href="#i-chev"/></svg></summary>
           <p class="desc">Seraph watches regulators’ publications. It checks where each document came from, compares it with the last version and pulls out what a company now has to do.</p>
           <ul class="stack"><li>Python</li><li>Pydantic</li><li>LLM agents</li><li>React</li></ul>
@@ -202,6 +298,7 @@
       </figure>
       <div class="study">
         <h3 tabindex="-1">ForgeML</h3><p class="cat">Solo project, in alpha</p>
+        <p class="plain">Training an AI model is only half the job. It also has to run somewhere that other apps can reach. You hand ForgeML a finished model, and it gives you a web address your apps can use to ask it for answers. If a new version misbehaves, you can go back to the old one.</p>
         <details open><summary>Inside ForgeML<svg class="ic"><use href="#i-chev"/></svg></summary>
           <p class="desc">Give it a packaged model. ForgeML builds the image, runs it in a locked-down container and gives you one address that never changes, even when the version does.</p>
           <ul class="stack"><li>Python</li><li>PostgreSQL</li><li>Docker</li></ul>
@@ -246,6 +343,7 @@
       </figure>
       <div class="study">
         <h3 tabindex="-1">AbiLang</h3><p class="cat">Solo project, version 1.0</p>
+        <p class="plain">It’s a programming language you can really use, but the commands are Gen Z slang. You write FLEX to show something on screen and LOCKIN to repeat a step. Everything that reads and runs your code was built from scratch.</p>
         <details open><summary>Inside AbiLang<svg class="ic"><use href="#i-chev"/></svg></summary>
           <p class="desc">A working programming language where the keywords are Gen Z slang. The lexer, parser and interpreter are written from scratch in Python.</p>
           <ul class="stack"><li>Python</li><li>Lexer</li><li>Recursive-descent parser</li><li>Tree-walking interpreter</li></ul>
@@ -267,6 +365,7 @@
       </figure>
       <div class="study">
         <h3 tabindex="-1">Sentinel</h3><p class="cat">Finalist, Bengaluru AI Hackathon, April 2026</p>
+        <p class="plain">AI assistants can now write code and run it on your computer, which is risky if they get something wrong. Sentinel gives the AI its own sealed room to work in, away from your files, and writes down everything it does there.</p>
         <details open><summary>Inside Sentinel<svg class="ic"><use href="#i-chev"/></svg></summary>
           <p class="desc">AI coding agents run real commands. Sentinel gives them a sealed container to work in and keeps a full record of what they did.</p>
           <ul class="stack"><li>Python</li><li>Docker</li><li>Linux</li></ul>
@@ -293,6 +392,7 @@
       </figure>
       <div class="study">
         <h3 tabindex="-1">CRA-api</h3><p class="cat">Solo project, 2026</p>
+        <p class="plain">Think of it as the front desk for an AI that works like a freelancer. You hand in a job and pay for it, the AI does the work, and you come back for the result. CRA-api keeps track of every step in between.</p>
         <details open><summary>Inside CRA-api<svg class="ic"><use href="#i-chev"/></svg></summary>
           <p class="desc">An API that lets an AI agent take paid jobs through Masumi, a payment network for agents. A client sends a job, pays for it and collects the result.</p>
           <ul class="stack"><li>Python</li><li>FastAPI</li><li>Pydantic</li><li>Qdrant</li><li>Docker</li></ul>
@@ -362,6 +462,7 @@
 </section>
 
 <script src="crowd.js"></script>
+<script src="portrait.js"></script>
 <script src="script.js"></script>
 </body>
 </html>

@@ -6,4 +6,4 @@ A static site in plain HTML, CSS and JavaScript, with no build step. Open `index
 
 ## Credits
 
-The people in the footer use drawings from [Open Peeps](https://www.openpeeps.com/) by Pablo Stanley (CC0). The shapes in `crowd-art.js` were taken from [react-peeps](https://github.com/CeamKrier/react-peeps) (MIT, copyright 2020-present Emre Çakır).
+The people in the footer and on the playing cards use drawings from [Open Peeps](https://www.openpeeps.com/) by Pablo Stanley (CC0). The shapes in `crowd-art.js` and `cards/` were taken from [react-peeps](https://github.com/CeamKrier/react-peeps) (MIT, copyright 2020-present Emre Çakır).
