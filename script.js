@@ -9,6 +9,7 @@
   $('#theme').addEventListener('click', function () {
     var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
     root.dataset.theme = next;
+    measure();
     try { localStorage.setItem('theme', next); } catch (e) {}
   });
 
@@ -85,7 +86,7 @@
     card.style.height = b.h + 'px';
     place();
   }
-  var wave = $('.wave');
+  var wave = $('.wave'), title = $('h1');
   function place() {
     queued = false;
     if (!calm) {
@@ -93,6 +94,9 @@
       wave.style.setProperty('--drawn', Math.min(100, Math.max(0, seenBy * 100)) + '%');
     }
     $('#ask').classList.toggle('show', scrollY > innerHeight * 0.9 && $('#chat').hidden);
+    /* Letters drop in again on each return to the top */
+    if (scrollY > innerHeight * 0.6) title.classList.add('away');
+    else if (scrollY < innerHeight * 0.3) title.classList.remove('away');
     if (!root.classList.contains('fly')) return;
     var end = Math.max(1, b.y + b.h / 2 - innerHeight / 2 - 80);
     var p = Math.min(1, Math.max(0, scrollY / end));

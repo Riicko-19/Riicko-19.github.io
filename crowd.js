@@ -143,7 +143,7 @@
     p('M38 196L34 430H62L66 260L70 430H98L92 196Z', '#3a3a3a') +
     p('M22 112C14 150 14 190 20 226L32 224L40 150M108 112C116 150 116 190 110 226L98 224L90 150', W) +
     p('M65 82C44 86 26 92 18 116L16 150L36 154L36 206H94V154L114 150L112 116C104 92 86 86 65 82Z', K) +
-    '<g transform="translate(20 6) scale(.45)" stroke-width="6">' + p('M80 150V184Q100 208 120 184V150Z', W) + mirror('<ellipse cx="54" cy="112" rx="9" ry="13" fill="' + W + '"/>') + p(HEAD, W) + eyes('open') + p(brows.calm) + p('M100 108Q92 122 101 125') + mouths.smile + h[1] + '</g>' +
+    '<g transform="translate(20 6) scale(.45)" stroke-width="6">' + p('M80 150V184Q100 208 120 184V150Z', W) + mirror('<ellipse cx="54" cy="112" rx="9" ry="13" fill="' + W + '"/>') + p(HEAD, W) + eyes('open') + p(brows.calm) + p('M100 108Q92 122 101 125') + mouths.smile + extras.square + h[1] + '</g>' +
     '<g stroke-width="4" stroke-linecap="butt" stroke-linejoin="miter">' + p('M2 26V2H26M104 2H128V26M2 214V238H26M104 238H128V214') + '</g>' +
     '<rect x="0" y="-26" width="96" height="22" fill="' + K + '" stroke="none"/><text x="7" y="-10.500" fill="#fff" stroke="none" font-size="14" font-weight="600" font-family="Space Grotesk, Arial, sans-serif">Abijith 0.99</text></svg>';
 })();
