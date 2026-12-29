@@ -188,20 +188,14 @@
       '&body=' + encodeURIComponent(d.get('message') + '\n\n' + d.get('name') + '\n' + d.get('email'));
   });
 
-  /* Crowd */
-  var crowd = $('#crowd');
-  crowd.addEventListener('click', function () {
-    var still = crowd.classList.toggle('still');
-    crowd.setAttribute('aria-label', still ? 'Play the crowd animation' : 'Pause the crowd animation');
-  });
-
   /* Prepared questions and answers */
   var answers = [
-    { q: 'Best project?', k: /best|project|shar|vision|video|camera/i, a: 'SHAR, a final-year capstone built by a team of four. It names what is happening in surveillance video and reaches 46.2% accuracy across 14 classes.' },
+    { q: 'Best project?', k: /best|project|shar|vision|video|camera/i, a: 'SHAR, a final-year capstone built by a team of four. It names what is happening in surveillance video and reaches 46.2% accuracy across 14 classes. I worked on every part, from the features to the demo.' },
     { q: 'What is AbiLang?', k: /abilang|language|interpreter|slang/i, a: 'A programming language written from scratch in Python, with a lexer, a parser and an interpreter. The keywords are Gen Z slang.' },
     { q: 'What is ForgeML?', k: /forge|serving|deploy|mlops/i, a: 'A tool that turns a packaged model into a prediction API, with one stable address and instant rollback. It has 846 automated tests and is in alpha.' },
     { q: 'What is Seraph?', k: /seraph|agent|compliance|regulat/i, a: 'It watches regulators’ publications, finds what changed and lists the new obligations. It took 4th place at the Cardano IBW Hackathon in 2025.' },
-    { q: 'What is Sentinel?', k: /sentinel|sandbox|container|docker/i, a: 'A sealed container for AI coding agents, with a full record of what they run. It was a finalist at the Bengaluru AI Hackathon in 2026.' },
+    { q: 'What is Sentinel?', k: /sentinel|sandbox|container|docker/i, a: 'A sealed container for AI coding agents, with a full record of what they run. I worked on the sandbox and the prompt checks. It was a finalist at the Bengaluru AI Hackathon in 2026.' },
+    { q: 'What is CRA-api?', k: /\bcra\b|masumi|payment|gateway/i, a: 'An API that lets an AI agent take paid jobs. A job can’t run before it’s paid for, and a finished job never changes. It’s a solo project and still a prototype.' },
     { q: 'What do you use?', k: /skill|stack|use|tool|python|know/i, a: 'Mostly Python. PyTorch and OpenCV for vision, LangChain for agents, FastAPI and React for apps, and Docker and GitHub Actions to ship them.' },
     { q: 'Where do you study?', k: /study|degree|university|college|graduat|cgpa|education/i, a: 'Presidency University, Bengaluru. B.Tech in Computer Science (AI and ML), graduating in 2027, with a CGPA of 8.46 out of 10.' },
     { q: 'How do I reach you?', k: /contact|email|reach|hire|job|intern|talk/i, a: 'Email ' + address + ' or use the form at the bottom of the page.' }

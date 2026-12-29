@@ -1,3 +1,9 @@
 # Portfolio
 
 Personal portfolio of Abijith G. Live at https://abijithg.me
+
+A static site in plain HTML, CSS and JavaScript, with no build step. Open `index.html` to run it.
+
+## Credits
+
+The people in the footer use drawings from [Open Peeps](https://www.openpeeps.com/) by Pablo Stanley (CC0). The shapes in `crowd-art.js` were taken from [react-peeps](https://github.com/CeamKrier/react-peeps) (MIT, copyright 2020-present Emre Çakır).
