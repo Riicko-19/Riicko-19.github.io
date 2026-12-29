@@ -627,7 +627,7 @@
   if (calm.addEventListener) calm.addEventListener('change', function () { if (art && calm.matches) { running = false; cancelAnimationFrame(frame); still(); } update(); });
 
   function load() {
-    var s = document.createElement('script'); s.src = 'crowd-art.js';
+    var s = document.createElement('script'); s.src = 'crowd-art.js?v=fb0742d5';
     s.onload = function () { art = window.CROWD_ART; build(); say(); if (calm.matches) still(); else paint(); update(); if (window.ResizeObserver) new ResizeObserver(reset).observe(scene); };
     document.head.appendChild(s);
   }

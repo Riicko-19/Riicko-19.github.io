@@ -121,12 +121,12 @@ h1.away [data-letters] > span { animation: none; }
 
 /* The photo is the ace: a playing card with its corners printed over the picture */
 .ace img { filter: grayscale(1); }
-.ace::after { content: ""; position: absolute; inset: 0; background: url(cards/ace.svg) center / 100% 100%; }
+.ace::after { content: ""; position: absolute; inset: 0; background: url(cards/ace.svg?v=ff0bdc2b) center / 100% 100%; }
 
 /* The jack, queen and king leave the deck, then the king fades into the photo */
 .deal { perspective: 1400px; pointer-events: none; }
 .deck { position: absolute; inset: 0; visibility: hidden; }
-.deal i { display: block; background: url(cards/back.svg) center / 100% 100%; }
+.deal i { display: block; background: url(cards/back.svg?v=d9a02221) center / 100% 100%; }
 .deck i, .play, .play > * { position: absolute; inset: 0; border-radius: inherit; }
 .deck, .play { border-radius: inherit; }
 .deck i, .play > * { box-shadow: 0 10px 24px -12px rgb(20 20 20 / .5); }

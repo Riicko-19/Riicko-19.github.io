@@ -2,7 +2,7 @@
 
 Personal portfolio of Abijith G. Live at https://abijithg.me
 
-A static site in plain HTML, CSS and JavaScript, with no build step. Open `index.html` to run it.
+A static site in plain HTML, CSS and JavaScript, with no build step. Open `index.html` to run it. Run `python stamp.py` before publishing, so returning visitors get the new files straight away.
 
 ## Credits
 
