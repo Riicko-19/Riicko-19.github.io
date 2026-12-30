@@ -5,6 +5,9 @@
   var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var root = document.documentElement;
 
+  /* The copyright year follows the calendar */
+  $$('[data-year]').forEach(function (y) { y.textContent = new Date().getFullYear(); });
+
   /* Theme */
   $('#theme').addEventListener('click', function () {
     var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
@@ -174,6 +177,11 @@
     });
   }, { rootMargin: '-45% 0px -45% 0px' });
   $$('main > section').forEach(function (s) { watch.observe(s); });
+
+  /* Tech stack: logos and names only take turns while the section is on screen */
+  if (!calm) new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { e.target.classList.toggle('live', e.isIntersecting); });
+  }).observe($('#skills'));
 
   /* Project folders */
   var panel = $('#panel'), folders = $$('.folder'), current = null;
