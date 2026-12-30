@@ -236,6 +236,40 @@
     c.lineTo(g[2][0], g[2][1]); c.lineTo(d[0], d[1]); c.quadraticCurveTo(g[1][0], g[1][1], e[0], e[1]); c.lineTo(g[0][0], g[0][1]); c.fill();
   }
 
+  /* Hands hang down from the wrist at 0,0 with the thumb on the right. They are drawn over the end of the
+     arm and left open at the wrist, so skin runs from one to the other without a line. */
+  var REST = 'M-52-24C-50 14-60 38-63 70C-66 100-65 128-59 150C-54 169-38 171-31 159C-27 183-7 188 2 172C9 188 28 185 33 167C47 169 57 153 56 128L52-24';
+  var THUMB = 'M52-24C53 8 69 28 75 56C81 88 78 122 66 129C54 134 47 116 47 98C47 82 42 70 33 60';
+  var PALM = 'M-42-34C-41 14-60 42-64 76L-62 100Q0 134 66 108L62 40C52 22 41 8 42-34';
+  var DIGITS = [
+    [[[48, 40], [90, 70], [120, 110]], [27, 21, 15]], [[[50, 104], [69, 158], [82, 198]], [17, 16, 13]],
+    [[[17, 112], [22, 170], [23, 217]], [17, 16, 13]], [[[-16, 108], [-26, 164], [-34, 204]], [17, 15, 13]], [[[-47, 92], [-69, 137], [-85, 169]], [15, 14, 11]]
+  ];
+  /* Like faces and hair, each hand is painted once and then reused. */
+  function hand(c, p, x, y, turn, open, halo) {
+    var k = p.scale * ratio * 1.5, key = 'hand' + (halo ? 2 : open ? 1 : 0) + p.ink + k.toFixed(4), s = sprites[key];
+    if (!s) {
+      s = sprites[key] = document.createElement('canvas');
+      s.width = Math.ceil(290 * k); s.height = Math.ceil(320 * k);
+      var q = s.getContext('2d'); q.scale(k, k); q.translate(130, 70); drawHand(q, p, open, halo);
+    }
+    c.save(); c.translate(x, y); c.rotate(-turn); c.drawImage(s, -130, -70, s.width / k, s.height / k); c.restore();
+  }
+  function drawHand(c, p, open, halo) {
+    if (halo) [REST, THUMB].forEach(function (d) { stroke(c, p, d, LINE + 18, PAPER); });
+    else if (open) {
+      stroke(c, p, PALM, LINE * 2);
+      [LINE, 0].forEach(function (grow) {
+        c.fillStyle = grow ? p.ink : PAPER; if (!grow) { c.fill(paths[PALM]); c.fillRect(-41, -58, 82, 30); }
+        DIGITS.forEach(function (d) { limb(c, d[0], d[1], grow); });
+      });
+      stroke(c, p, 'M50 92Q22 78 17 38', 11);
+    } else {
+      [REST, THUMB].forEach(function (d) { stroke(c, p, d, LINE); c.fillStyle = PAPER; c.fill(paths[d]); stroke(c, p, d, LINE); });
+      stroke(c, p, 'M-31 159Q-36 134-32 106M2 172Q-3 142 0 110M33 167Q34 142 31 118', 11);
+    }
+  }
+
   function arm(c, p, x, y, t, wave, isFar) {
     var fill = p.look.fill, long = p.look.top === 'shirt' || p.look.top === 'kurta';
     /* A raised arm waves from the elbow. */
@@ -245,28 +279,10 @@
     var ex = x + 310 * Math.sin(a), ey = y + 310 * Math.cos(a);
     var wx = ex + 290 * Math.sin(b), wy = ey + 290 * Math.cos(b);
     var arms = [[x, y], [ex, ey], [wx, wy]], r = [96, 74, 50];
-    var hx = wx + 46 * Math.sin(hang), hy = wy + 46 * Math.cos(hang);
-
-    if (wave > .35) {
-      /* Open hand: palm, then four fingers and a thumb. */
-      c.save(); c.translate(hx, hy); c.rotate(-b);
-      var fingers = [[-34, 118, -.2], [-12, 132, -.06], [14, 126, .08], [36, 104, .22]];
-      [0, 1].forEach(function (pass) {
-        c.strokeStyle = c.fillStyle = pass ? PAPER : p.ink; c.lineCap = 'round';
-        c.lineWidth = pass ? 17 : 42;
-        fingers.forEach(function (f) { c.beginPath(); c.moveTo(f[0], 20); c.lineTo(f[0] + Math.sin(f[2]) * f[1], f[1]); c.stroke(); });
-        c.beginPath(); c.moveTo(30, 0); c.quadraticCurveTo(80, 14, 88, 58); c.stroke();
-        c.beginPath(); c.ellipse(0, 6, pass ? 42 : 57, pass ? 42 : 57, 0, 0, TAU); c.fill();
-      });
-      c.restore();
-    } else {
-      outlined(c, p, [[hx, hy], [hx + 16 * Math.sin(hang), hy + 16 * Math.cos(hang)]], [58, 50], PAPER);
-      c.save(); c.translate(hx, hy); c.rotate(-hang); stroke(c, p, 'M34-18Q58 12 30 40M8 52Q16 34 8 22', 11); c.restore();
-    }
-
     /* A white edge separates a dark sleeve from a dark shirt. */
-    if (fill === INK && !isFar) { c.fillStyle = PAPER; limb(c, [[mix(x, ex, .5), mix(y, ey, .5)], [ex, ey], [wx, wy]], [88, 74, 50], LINE / 2 + 9); }
+    if (fill === INK && !isFar) { c.fillStyle = PAPER; limb(c, [[mix(x, ex, .5), mix(y, ey, .5)], [ex, ey], [wx, wy]], [88, 74, 50], LINE / 2 + 9); hand(c, p, wx, wy, hang, false, true); }
     outlined(c, p, arms, r, PAPER);
+    hand(c, p, wx, wy, wave > .35 ? b : hang, wave > .35);
     var cut = long ? .93 : .74, cx = long ? mix(ex, wx, cut) : mix(x, ex, cut), cy = long ? mix(ey, wy, cut) : mix(y, ey, cut);
     var sleeve = long ? [[x, y], [ex, ey], [cx, cy]] : [[x, y], [cx, cy]], sr = long ? [98, 80, 62] : [100, 92];
     outlined(c, p, sleeve, sr, fill, true);
@@ -344,7 +360,7 @@
   };
   function holding(c, p) {
     var l = LOWER[p.look.hold], a = l[0], b = l[1];
-    if (l[3]) outlined(c, p, [[738, 1080], [742, 1300], [738, 1360]], [56, 52, 54], PAPER);
+    if (l[3]) { hand(c, p, 744, 1350, .05); outlined(c, p, [[738, 1080], [742, 1300], [742, 1345]], [56, 54, 56], PAPER, true); }
     shape(c, p, 'M' + a + ' 1100C' + (a - 4) + ' 1240 ' + (a - 18) + ' 1360 ' + (a - 24) + ' 1470Q460 1512 ' + (b + 34) + ' 1464C' + (b + 22) + ' 1340 ' + (b + 4) + ' 1240 ' + b + ' 1100Z', l[2]);
     if (l[4]) { c.fillStyle = p.ink; [[260, 1250], [420, 1210], [580, 1270], [330, 1380], [500, 1360], [660, 1400]].forEach(function (d, i) { c.beginPath(); c.ellipse(d[0], d[1], 10, 20, i, 0, TAU); c.fill(); }); }
     else stroke(c, p, 'M300 1240Q330 1300 322 1360M600 1220Q572 1290 586 1350', 12, l[2] === INK ? PAPER : null);
